@@ -7,9 +7,11 @@ see [Branching Model](#branching-model) below.
 
 ## Skills Are Mandatory
 
-Superpowers process skills are symlinked at `.claude/skills/` + `.agents/skills/`. Every session starts
-with `using-superpowers` and follows AGENTS.md § Skills Protocol (brainstorming → features,
-systematic-debugging → bugs, TDD → implementation, verification-before-completion → done claims).
+Every session follows AGENTS.md § Skills Protocol: brainstorm a feature before writing code, find the
+cause before fixing a bug, TDD for implementation, and the repo's checks quoted before any done claim.
+The four skills this setup provides are `maestro-brainstorming`, `maestro-plan`, `maestro-execute` and
+`maestro-tdd`. Nothing is vendored or symlinked into this repo: the skills come from the agent
+environment, so a fresh clone needs no extra install step.
 
 ## Code Conventions
 

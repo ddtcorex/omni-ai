@@ -22,25 +22,23 @@ Welcome, agent. This is the handbook for working on **Omni AI**, a Manifest V3 C
 
 ## 🧠 Skills Protocol (MANDATORY)
 
-This repo **mandates** the superpowers process skills for every agent session (Claude Code, Codex, DSH, …). Skills resolve through your environment's superpowers install; this file only defines **when** each one applies here.
+Every agent session in this repo follows the 3-phase process: brainstorm the change, plan it when it needs more than one commit, then execute it with TDD. The skills that carry it (`maestro-brainstorming`, `maestro-plan`, `maestro-execute`, `maestro-tdd`) come from the agent environment's process plugin, not from this repo: nothing is vendored or symlinked here. This file only defines **when** each phase applies.
 
-1.  **Invoke `using-superpowers` before ANY response or action** in this repo, and let it route the task.
-2.  Match the trigger, load the required skill FIRST, no exceptions, no rationalizing "it's a small change":
+1.  **Brainstorm before code** for a new feature, component or behaviour change, and stop at the design until the human approves it.
+2.  Match the trigger, run the phase FIRST, no exceptions, no rationalizing "it's a small change":
 
-| Trigger                                   | Required skill                                                                   |
-| ----------------------------------------- | -------------------------------------------------------------------------------- |
-| New feature / component / behavior change | `brainstorming`                                                                  |
-| Bug, test failure, unexpected behavior    | `systematic-debugging`                                                           |
-| Implementing any feature or bugfix        | `test-driven-development`                                                        |
-| Multi-step work with requirements         | `writing-plans` → execute via `subagent-driven-development` or `executing-plans` |
-| About to claim done / commit / PR         | `verification-before-completion`                                                 |
-| Finished major task / pre-merge           | `requesting-code-review`                                                         |
-| Received review feedback                  | `receiving-code-review`                                                          |
-| Work needing workspace isolation          | `using-git-worktrees`                                                            |
-| Creating or editing skills themselves     | `writing-skills`                                                                 |
+| Trigger                                    | Phase                                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| New feature / component / behaviour change | brainstorm, then plan if the work spans commits                                             |
+| Bug, test failure, unexpected behaviour    | find the cause before changing code: reproduce, read the evidence, one hypothesis at a time |
+| Implementing any feature or bugfix         | TDD: failing test first, verify RED, implement, verify GREEN                                |
+| Multi-step work with requirements          | plan it, then one task per commit                                                           |
+| About to claim done / commit / PR          | run the repo's checks and quote the output, never a success claim without evidence          |
+| Finished major task / pre-merge            | review the diff against the need before opening the PR                                      |
+| Received review feedback                   | check each comment before applying it                                                       |
 
-3.  Implementation plans live in `docs/superpowers/plans/YYYY-MM-DD-<name>.md`; completed plans are pruned once their work has merged (see `docs/FOLLOWUPS.md` for anything still outstanding from a finished plan).
-4.  Direct human instructions and this file take precedence over skills; skipping a mandated workflow requires the human to say so explicitly.
+3.  Design records live in `docs/specs/YYYY-MM-DD-<name>-design.md`. Plans are transient and are not kept in this repo; see `docs/FOLLOWUPS.md` for anything still outstanding from a finished one.
+4.  Direct human instructions and this file take precedence over any skill; skipping a mandated phase requires the human to say so explicitly.
 
 ---
 

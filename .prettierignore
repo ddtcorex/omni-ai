@@ -5,10 +5,9 @@ package-lock.json
 playwright-report/
 test-results/
 coverage/
-# Process artifacts: never reformat SDD task briefs/reports or the living plan
-# documents other tasks execute from.
-.superpowers/
-docs/superpowers/
+# Process artifacts: never reformat task briefs or the design records.
+.maestro-build/
+docs/specs/
 # Captured provider payloads: written verbatim by scripts/capture-model-fixtures.mjs
 # so the field names and values stay exactly as the vendor sent them.
 tests/fixtures/models/
